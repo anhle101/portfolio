@@ -30,7 +30,7 @@ header {
   width: 100%;
   z-index: 100;
   text-align: right;
-  background: #ffffff;
+  background: #fff8ec;
   opacity: 1;
   visibility: visible;
   transition: all 0.6s ease 0s;
@@ -182,7 +182,7 @@ header .head-top .top-menu ul li.active a {
 }
 
 header .head-top .top-menu ul li.active .btn {
-  color: #ffffff;
+  color: #fff8ec;
   background: #f26b38;
   border: 1px solid #f26b38;
 }
@@ -244,10 +244,10 @@ header .head-top .top-menu ul li.active .btn {
   -moz-transition: all 0.3s ease 0s;
   -webkit-transition: all 0.3s ease 0s;
   -o-transition: all 0.3s ease 0s;
-  box-shadow: inset 0 -6px 0px #ede574;
-  -moz-box-shadow: inset 0 -6px 0px #ede574;
-  -webkit-box-shadow: inset 0 -6px 0px #ede574;
-  -khtml-box-shadow: inset 0 -6px 0px #ede574;
+  box-shadow: inset 0 -6px 0px #c7d198;
+  -moz-box-shadow: inset 0 -6px 0px #c7d198;
+  -webkit-box-shadow: inset 0 -6px 0px #c7d198;
+  -khtml-box-shadow: inset 0 -6px 0px #c7d198;
 }
 
 /* 3. Started */
@@ -726,13 +726,6 @@ header .head-top .top-menu ul li.active .btn {
 
 }
 
-.box-items .box-item:hover .image .info {
-  opacity: 0.94;
-  transform: scale(1, 1);
-  -webkit-transform: scale(1, 1);
-  -moz-transform: scale(1, 1);
-  -o-transform: scale(1, 1);
-}
 
 .box-items .box-item:hover .desc .name {
   color: #f26b38;
@@ -754,40 +747,7 @@ header .head-top .top-menu ul li.active .btn {
   top: 0;
 }
 
-.box-items .box-item .image .info {
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  padding: 18px;
-  transition: all 0.3s ease 0s;
-  -moz-transition: all 0.3s ease 0s;
-  -webkit-transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
-  transform: scale(0.5, 0.5);
-  -webkit-transform: scale(0.5, 0.5);
-  -moz-transform: scale(0.5, 0.5);
-  -o-transform: scale(0.5, 0.5);
-}
 
-.box-items .box-item .image .info .centrize {
-  background: #f26b38;
-}
-
-.box-items .box-item .image .info .ion {
-  color: #ffffff;
-  font-size: 38px;
-  display: inline-block;
-  transition: all 0.1s ease-in 0.4s;
-  -moz-transition: all 0.1s ease-in 0.4s;
-  -webkit-transition: all 0.1s ease-in 0.4s;
-  -o-transition: all 0.1s ease-in 0.4s;
-  font-weight: normal;
-}
 
 .box-items .box-item .desc {
   position: relative;
@@ -833,10 +793,10 @@ header .head-top .top-menu ul li.active .btn {
   color: #363636;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  box-shadow: inset 0 -6px 0px #ede574;
-  -moz-box-shadow: inset 0 -6px 0px #ede574;
-  -webkit-box-shadow: inset 0 -6px 0px #ede574;
-  -khtml-box-shadow: inset 0 -6px 0px #ede574;
+  box-shadow: inset 0 -6px 0px #c7d198;
+  -moz-box-shadow: inset 0 -6px 0px #c7d198;
+  -webkit-box-shadow: inset 0 -6px 0px #c7d198;
+  -khtml-box-shadow: inset 0 -6px 0px #c7d198;
 }
 
 /* 10. Contacts */
@@ -922,7 +882,7 @@ footer {
   left: 0;
   padding: 15px 60px 30px 60px;
   width: 100%;
-  background: #ffffff;
+  background: #fff8ec;
   z-index: 100;
   opacity: 1;
   visibility: visible;
@@ -992,7 +952,7 @@ footer .copy {
 .popup-box {
   margin: 30px auto;
   width: 520px;
-  background: #ffffff;
+  background: #fff8ec;
   position: relative;
   padding: 10px;
 }
@@ -1075,11 +1035,11 @@ footer .copy {
 .mfp-close {
   width: 54px!important;
   height: 54px!important;
-  background: #ffffff !important;
+  background: #fff8ec !important;
   line-height: 54px!important;
   opacity: 1!important;
   font-weight: 300;
-  color: #ffffff;
+  color: #fff8ec;
   font-size: 24px;
   font-family: 'Verdana' !important;
 }
@@ -1090,9 +1050,6 @@ footer .copy {
   New Styles
 */
 
-.box-items .box-item .image .info .ion {
-  font-size: 28px;
-}
 
 .skills.dotted ul li .progress .da span {
   background: #f26b38!important;
@@ -1550,7 +1507,7 @@ a.btn, .btn {
   display: block;
   content: " ";
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: #fff8ec;
   width: 0.82em;
   height: 0.82em;
 }
@@ -2285,3 +2242,4 @@ a.btn, .btn {
     width: 100%;
   }
 }
+

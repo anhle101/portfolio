@@ -1,11 +1,3 @@
-/**
-*	Glitche - CV/Resume/Portfolio Template (HTML)
-*	Version: 1.3
-*	Author: beshleyua
-*	Author URL: http://themeforest.net/user/beshleyua
-*	Copyright © Cvio by beshleyua. All Rights Reserved.
-**/
-
 /* TABLE OF CONTENTS
 	1. Basic
 	2. Container
@@ -36,7 +28,7 @@ body {
 	font-family: 'Roboto Mono';
 	font-size: 13px;
 	color: #363636;
-	background: #fff;
+	background: #fff8ec;
 	letter-spacing: 0;
 	font-weight: 400;
 }
@@ -70,7 +62,7 @@ body.loaded .section {
 	position: relative;
 	margin: 30px;
 	overflow: hidden;
-	background: #ffffff;
+	background: #fff8ec;
 }
 
 @media (max-width: 840px) {
@@ -285,14 +277,14 @@ a.btn,
 
 a.btn.fill,
 .btn.fill {
-	color: #ffffff;
+	color: #fff8ec;
 	background: #f26b38;
 	border: 1px solid #f26b38;
 }
 
 a.btn:hover,
 .btn:hover {
-	color: #ffffff;
+	color: #fff8ec;
 	background: #f26b38;
 	border: 1px solid #f26b38;
 }
@@ -605,7 +597,7 @@ blockquote {
 		top: 0;
 		left: 0;
 		width: 100%;
-		background: #ffffff;
+		background: #fff8ec;
 		clip: rect(0, 0, 0, 0);
 	}
 
@@ -795,4 +787,6 @@ blockquote {
 	}
 
 }
+
+
 
