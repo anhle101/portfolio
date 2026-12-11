@@ -28,7 +28,7 @@ body {
 	font-family: 'Roboto Mono';
 	font-size: 13px;
 	color: #363636;
-	background: #fff8ec;
+	background: #ffecec;
 	letter-spacing: 0;
 	font-weight: 400;
 }
@@ -138,10 +138,10 @@ body.loaded .section {
 }
 
 .wrapper {
-	overflow: hidden;
+	overflow: visible !important;
 	position: relative;
 	margin: 0 auto;
-	max-width: 1060px;
+	max-width: 1280px;
 }
 
 /* 3. Columns */
