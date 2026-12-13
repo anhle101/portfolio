@@ -289,7 +289,7 @@ $(function () {
             closeOnContentClick: false,
             mainClass: 'mfp-fade',
             removalDelay: 160,
-            fixedContentPos: false,
+            fixedContentPos: true,
             gallery: {
                 enabled: true,
     			preload: [1, 2]
