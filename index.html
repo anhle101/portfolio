@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-	
+
 	<!-- Basic -->
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<title>Anh Le - Profile</title>
-	<meta name="description" content="">
+	<meta name="description" content="Concept Designer and 3D Modeling...">
 	<meta name="keywords" content="">
-	
+
 	<!-- Mobile Specific Metas -->
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-	
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
 	<!-- Load Fonts -->
-	<link href='https://fonts.googleapis.com/css?family=Roboto+Mono:400,100,300italic,300,100italic,400italic,500,500italic,700,700italic&amp;subset=latin,cyrillic' rel='stylesheet'>
-	
+	<link
+		href='https://fonts.googleapis.com/css?family=Roboto+Mono:400,100,300italic,300,100italic,400italic,500,500italic,700,700italic&amp;subset=latin,cyrillic'
+		rel='stylesheet'>
+
 	<!-- CSS -->
 	<link rel="stylesheet" href="css/glitche-basic.css" />
 	<link rel="stylesheet" href="css/glitche-layout.css" />
@@ -25,7 +28,7 @@
 		Template RTL
 	-->
 	<!--<link rel="stylesheet" href="css/rtl.css" />-->
-	
+
 	<!--
 		Template Colors
 	-->
@@ -40,154 +43,223 @@
 		Template Dark
 	-->
 	<!--<link rel="stylesheet" href="css/template-dark/dark.css" />-->
-	
-	
+
+
 	<!--[if lt IE 9]>
 	<script src="http://css3-mediaqueries-js.googlecode.com/svn/trunk/css3-mediaqueries.js"></script>
 	<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
 	<![endif]-->
-	
+
 	<!-- Favicons -->
 	<link rel="shortcut icon" href="images/favicons/favicon.ico">
 
+
+
+	<script>
+		/* luôn về đầu trang khi tải lại */
+		if ('scrollRestoration' in history) {
+			history.scrollRestoration = 'manual';
+		}
+
+		/* bỏ #section-... trên thanh địa chỉ, nếu không template sẽ tự cuộn tới section đó */
+		try {
+			if (location.hash) {
+				history.replaceState(null, '', location.pathname + location.search);
+			}
+		} catch (e) { }
+
+		window.addEventListener('pageshow', function () {
+			window.scrollTo(0, 0);
+		});
+	</script>
+
+
+
 	<style>
-	   /* gỡ overflow để hình phóng ra ngoài khung */
-  .box-items,
-  .box-items .box-item {
-    overflow: visible !important;
-  }
+		/* gỡ overflow để hình phóng ra ngoài khung */
+		.box-items,
+		.box-items .box-item {
+			overflow: visible !important;
+		}
 
-  .box-items .box-item:hover {
-    z-index: 20;
-  }
+		.box-items .box-item:hover {
+			z-index: 20;
+		}
 
-  /* phóng to cả khối hình (để lớp scanline phóng theo) */
-  .box-items .box-item .image a {
-    position: relative;
-    transition: transform .3s ease, box-shadow .3s ease;
-  }
+		/* phóng to cả khối hình (để lớp scanline phóng theo) */
+		.box-items .box-item .image a {
+			position: relative;
+			transition: transform .3s ease, box-shadow .3s ease;
+		}
 
-  .box-items .box-item:hover .image a {
-    transform: scale(1.3);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
-  }
+		.box-items .box-item:hover .image a {
+			transform: scale(1.3);
+			box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+		}
 
-  /* glitch nhẹ trên hình, chạy 1 lần khi hover */
-  .box-items .box-item:hover .image a img {
-  animation: img-glitch 4.0s step-end infinite;
-}
-
-
-  /* lớp scanline cam mờ */
-  .box-items .box-item .image a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background:
-      linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%) 0 -100% / 100% 30% no-repeat,
-      repeating-linear-gradient(0deg, transparent 0 2px, rgba(107, 107, 107, 0.1) 2px 3px);
-  }
-
-  .box-items .box-item:hover .image a::after {
-  animation: img-scan 3.4s steps(6, end) infinite;
-}
-
-  @keyframes img-glitch {
-  0%, 100% { transform: none; filter: none; }
-
-  /* đợt 1: hai nhịp rất ngắn */
-  8%  { transform: translate(-1px, 0);
-        filter: drop-shadow(2px 0 0 color-mix(in srgb, var(--glitch-1, #e6692a) 40%, transparent)); }
-  9%  { transform: translate(1px, 0);
-        filter: drop-shadow(-2px 0 0 color-mix(in srgb, var(--glitch-2, #2f8fd8) 30%, transparent)); }
-  10% { transform: none; filter: none; }
-
-  /* đợt 2: một cú lẻ, giữa chu kỳ */
-  47% { transform: translate(1px, 0);
-        filter: drop-shadow(-1px 0 0 color-mix(in srgb, var(--glitch-1, #e6692a) 35%, transparent)); }
-  48% { transform: none; filter: none; }
-
-  /* đợt 3: hai nhịp cuối vòng */
-  83% { transform: translate(-1px, 0);
-        filter: drop-shadow(2px 0 0 color-mix(in srgb, var(--glitch-2, #2f8fd8) 30%, transparent)); }
-  84% { transform: translate(1px, 0); }
-  85% { transform: none; filter: none; }
-}
-
-@keyframes img-scan {
-  0%   { opacity: .6; background-position: 0 -100%, 0 0; }
-  14%  { opacity: .6; background-position: 0 200%, 0 0; }
-  15%, 100% { opacity: 0; }
-}
-
-  /* màn nhỏ: phóng nhẹ thôi */
-  @media (max-width: 840px) {
-    .box-items .box-item:hover .image a { transform: scale(1.1); }
-  }
-
-  /* người dùng tắt animation trong hệ điều hành thì bỏ glitch */
-  @media (prefers-reduced-motion: reduce) {
-    .box-items .box-item:hover .image a img,
-    .box-items .box-item:hover .image a::after { animation: none; }
-  }
+		/* glitch nhẹ trên hình, chạy 1 lần khi hover */
+		.box-items .box-item:hover .image a img {
+			animation: img-glitch 4.0s step-end infinite;
+		}
 
 
-	  		  /* đưa hình lên trên chữ khi hover */
-  .box-items .box-item .desc {
-    z-index: 1;
-  }
+		/* lớp scanline cam mờ */
+		.box-items .box-item .image a::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			opacity: 0;
+			background:
+				linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%) 0 -100% / 100% 30% no-repeat,
+				repeating-linear-gradient(0deg, transparent 0 2px, rgba(107, 107, 107, 0.1) 2px 3px);
+		}
 
-  .box-items .box-item:hover .image {
-    z-index: 5;
-  }
+		.box-items .box-item:hover .image a::after {
+			animation: img-scan 3.4s steps(6, end) infinite;
+		}
+
+		@keyframes img-glitch {
+
+			0%,
+			100% {
+				transform: none;
+				filter: none;
+			}
+
+			/* đợt 1: hai nhịp rất ngắn */
+			8% {
+				transform: translate(-1px, 0);
+				filter: drop-shadow(2px 0 0 color-mix(in srgb, var(--glitch-1, #e6692a) 40%, transparent));
+			}
+
+			9% {
+				transform: translate(1px, 0);
+				filter: drop-shadow(-2px 0 0 color-mix(in srgb, var(--glitch-2, #2f8fd8) 30%, transparent));
+			}
+
+			10% {
+				transform: none;
+				filter: none;
+			}
+
+			/* đợt 2: một cú lẻ, giữa chu kỳ */
+			47% {
+				transform: translate(1px, 0);
+				filter: drop-shadow(-1px 0 0 color-mix(in srgb, var(--glitch-1, #e6692a) 35%, transparent));
+			}
+
+			48% {
+				transform: none;
+				filter: none;
+			}
+
+			/* đợt 3: hai nhịp cuối vòng */
+			83% {
+				transform: translate(-1px, 0);
+				filter: drop-shadow(2px 0 0 color-mix(in srgb, var(--glitch-2, #2f8fd8) 30%, transparent));
+			}
+
+			84% {
+				transform: translate(1px, 0);
+			}
+
+			85% {
+				transform: none;
+				filter: none;
+			}
+		}
+
+		@keyframes img-scan {
+			0% {
+				opacity: .6;
+				background-position: 0 -100%, 0 0;
+			}
+
+			14% {
+				opacity: .6;
+				background-position: 0 200%, 0 0;
+			}
+
+			15%,
+			100% {
+				opacity: 0;
+			}
+		}
+
+		/* màn nhỏ: phóng nhẹ thôi */
+		@media (max-width: 840px) {
+			.box-items .box-item:hover .image a {
+				transform: scale(1.1);
+			}
+		}
+
+		/* người dùng tắt animation trong hệ điều hành thì bỏ glitch */
+		@media (prefers-reduced-motion: reduce) {
+
+			.box-items .box-item:hover .image a img,
+			.box-items .box-item:hover .image a::after {
+				animation: none;
+			}
+		}
 
 
-.mfp-wrap {
-  -webkit-user-select: none;
-  user-select: none;
-}
+		/* đưa hình lên trên chữ khi hover */
+		.box-items .box-item .desc {
+			z-index: 1;
+		}
 
-.mfp-container,
-.mfp-figure,
-img.mfp-img {
-  touch-action: pan-y;   /* vuốt ngang do script xử lý, cuộn dọc vẫn bình thường */
-}
+		.box-items .box-item:hover .image {
+			z-index: 5;
+		}
 
-img.mfp-img {
-  -webkit-user-drag: none;
-  will-change: transform, opacity;
-  /* bóng theo hình, thay cho cái nền xám cố định phía sau */
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
-}
 
-/* bỏ khung nền xám đứng yên phía sau hình, nếu không nó sẽ lòi ra khi hình trượt đi */
-.mfp-figure:after {
-  display: none;
-}
+		.mfp-wrap {
+			-webkit-user-select: none;
+			user-select: none;
+		}
 
+		.mfp-container,
+		.mfp-figure,
+		img.mfp-img {
+			touch-action: pan-y;
+			/* vuốt ngang do script xử lý, cuộn dọc vẫn bình thường */
+		}
+
+		img.mfp-img {
+			-webkit-user-drag: none;
+			will-change: transform, opacity;
+			/* bóng theo hình, thay cho cái nền xám cố định phía sau */
+			filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
+		}
+
+		/* bỏ khung nền xám đứng yên phía sau hình, nếu không nó sẽ lòi ra khi hình trượt đi */
+		.mfp-figure:after {
+			display: none;
+		}
 	</style>
-	
+
 </head>
 
-<body class="home">	
-	
+<body class="home">
+
 	<!-- Preloader -->
 	<div class="preloader">
 		<div class="centrize full-width">
 			<div class="vertical-center">
 				<div class="pre-inner">
-					<div class="load typing-load"><p>Hold-up...</p></div>
+					<div class="load typing-load">
+						<p>Hold-up...</p>
+					</div>
 					<span class="typed-load"></span>
 				</div>
 			</div>
 		</div>
 	</div>
-	
+
 	<!-- Container -->
 	<div class="container">
-		
+
 		<!-- Header -->
 		<header>
 			<div class="head-top">
@@ -201,10 +273,10 @@ img.mfp-img {
 				</div>
 			</div>
 		</header>
-		
+
 		<!-- Wrapper -->
 		<div class="wrapper">
-		
+
 			<!-- Started -->
 			<div class="section started">
 				<div class="centrize full-width">
@@ -229,14 +301,18 @@ img.mfp-img {
 						<div class="title_inner">About Me</div>
 					</div>
 					<div class="image">
-						<img src="images/man1.jpg" alt="" />
+						<img src="images/man1.jpg" alt="Me" />
 					</div>
 					<div class="desc">
 						<p>
-							Heyyy, I'm a 3D artist. I sculpt, model, and texture, and I care a lot about the small details that make an asset feel finished. I take ideas from a rough concept all the way through, mostly in ZBrush, Maya, Blender, and Substance Painter, with Photoshop and Procreate for the paintwork. I like trying new tools when they show up. If you've got a project in mind, message me and let's see what we can make.
+							Heyyy, I'm a 3D artist. I sculpt, model, and texture, and I care a lot about the small
+							details that make an asset feel finished. I take ideas from a rough concept all the way
+							through, mostly in ZBrush, Maya, Blender, and Substance Painter, with Photoshop and
+							Procreate for the paintwork. I like trying new tools when they show up. If you've got a
+							project in mind, message me and let's see what we can make.
 
-							
-							
+
+
 						</p>
 						<div class="info-list">
 							<ul>
@@ -244,16 +320,17 @@ img.mfp-img {
 								<li><strong>Age:</strong> 25 Years</li>
 								<li><strong>Job:</strong> Concept Designer - 3D Model</li>
 								<li><strong>Citizenship:</strong> Viet Nam</li>
-								<li><strong>Residence: </strong>  HCMC</li>
+								<li><strong>Residence: </strong> HCMC</li>
 								<li><strong>E-mail:</strong> anhle@duck.com</li>
 							</ul>
 						</div>
-						<div class="bts"><a href="https://is.gd/QF9VoI" target="_blank" class="btn fill" data-text="Download CV">Download CV</a></div>
+						<div class="bts"><a href="https://is.gd/QF9VoI" target="_blank" class="btn fill"
+								data-text="Download CV">Download CV</a></div>
 					</div>
 					<div class="clear"></div>
 				</div>
 			</div>
-			
+
 			<!-- Resume -->
 			<div class="section resume">
 				<div class="content">
@@ -267,14 +344,19 @@ img.mfp-img {
 									<div class="date">2024/03 - 2026/11</div>
 									<div class="name">3D PRODUCT DESIGNER - ARTSTUFF (DWARF FACTORY)</div>
 									<p>
-										At Dwarf Factory, I made tiny sculpted characters and collectibles for limited-edition artisan keycaps. I took 2D concepts and turned them into production-ready 3D models, sweating the small surface details. I also helped prototype new products, made silicone and resin molds, designed molds in 3D, did R&D, and tested the production process.
+										At Dwarf Factory, I made tiny sculpted characters and collectibles for
+										limited-edition artisan keycaps. I took 2D concepts and turned them into
+										production-ready 3D models, sweating the small surface details. I also helped
+										prototype new products, made silicone and resin molds, designed molds in 3D, did
+										R&D, and tested the production process.
 									</p>
 								</div>
 								<div class="resume-item active">
 									<div class="date">Late 2020 - Present</div>
 									<div class="name">FREELANCE CONCEPT DESIGNER & 3D MODELER</div>
 									<p>
-										I make concept art, illustrations, and 3D characters and props for companies, games, comics, and animation.
+										I make concept art, illustrations, and 3D characters and props for companies,
+										games, comics, and animation.
 									</p>
 								</div>
 								<div class="resume-item">
@@ -288,7 +370,8 @@ img.mfp-img {
 									<div class="date">2020</div>
 									<div class="name">POD DESIGNER - REMOTE STAFF</div>
 									<p>
-										Coming from print, I got stronger in Photoshop and Illustrator and started a mini Etsy shop.
+										Coming from print, I got stronger in Photoshop and Illustrator and started a
+										mini Etsy shop.
 									</p>
 								</div>
 								<div class="resume-item active">
@@ -316,7 +399,8 @@ img.mfp-img {
 									<div class="date">2019 - 2022</div>
 									<div class="name">MULTIMEDIA - ARENA MULTIMEDIA</div>
 									<p>
-										At this academy, I studied graphic design, filmmaking, 2D art, and 3D game development and animation.
+										At this academy, I studied graphic design, filmmaking, 2D art, and 3D game
+										development and animation.
 									</p>
 								</div>
 							</div>
@@ -324,7 +408,7 @@ img.mfp-img {
 					</div>
 				</div>
 			</div>
-			
+
 			<!-- Skills -->
 			<div class="section skills">
 				<div class="content">
@@ -333,34 +417,34 @@ img.mfp-img {
 					</div>
 					<div class="skills list">
 						<ul>
-							<li> 
+							<li>
 								<div class="name">Sculpting</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">3D Modeling</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Fine Surface Detailing</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Concept Design</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Illustration</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">3D Printing</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Mold Making (silicone & resin)</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Prototyping & R&D</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Texturing</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Rendering</div>
 							</li>
 						</ul>
@@ -376,46 +460,46 @@ img.mfp-img {
 					</div>
 					<div class="skills list">
 						<ul>
-							<li> 
+							<li>
 								<div class="name">ZBrush</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Maya - Blender</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Photoshop - Procreate</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">DaVinci Resolve</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Substance Painter-Designer</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">Unreal Engine</div>
 							</li>
-							<li> 
+							<li>
 								<div class="name">TopoGun - RizomUV - Marmoset</div>
-							</li>							
-							<li> 
+							</li>
+							<li>
 								<div class="name">Marvelous Designer</div>
-							</li>							
+							</li>
 						</ul>
 					</div>
 				</div>
 			</div>
 
-			
 
-		
 
-<!-- Works -->
+
+
+			<!-- Works -->
 			<div class="section works" id="section-works">
 				<div class="content">
 					<div class="title">
 						<div class="title_inner">Recent Works</div>
 					</div>
-					
+
 					<div class="filter-menu">
 						<div class="filters">
 							<div class="btn-group">
@@ -447,18 +531,18 @@ img.mfp-img {
 								<label data-text="Links">
 									<input type="radio" name="fl_radio" value=".f-links" />Links
 								</label>
-							</div>				
+							</div>
 						</div>
 					</div>
 
-					<div class="box-items portfolio-items">	
+					<div class="box-items portfolio-items">
 
-<!--					SiToy-->
+						<!--					SiToy-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-6" class="has-popup-gallery">
 									<img src="images/img/Si Toy/Si_01_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Toys-6" class="mfp-hide">
 									<a href="images/img/Si Toy/Si_01_01.jpg"></a>
@@ -469,96 +553,96 @@ img.mfp-img {
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SiToy</a>
+								<span class="name">SiToy</span>
 							</div>
 						</div>
 
-<!--					SiToy-->
+						<!--					SiToy-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-7" class="has-popup-gallery">
 									<img src="images/img/Si Toy/Si_02_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Toys-7" class="mfp-hide">
 									<a href="images/img/Si Toy/Si_02_01.jpg"></a>
 									<a href="images/img/Si Toy/Si_02_02.jpg"></a>
 									<a href="images/img/Si Toy/Si_02_03.jpg"></a>
-									<a href="images/img/Si Toy/Si_02_Concept.jpg"></a>								
+									<a href="images/img/Si Toy/Si_02_Concept.jpg"></a>
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SiToy</a>
+								<span class="name">SiToy</span>
 							</div>
 						</div>
 
-<!--					SiToy-->
+						<!--					SiToy-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-8" class="has-popup-gallery">
 									<img src="images/img/Si Toy/Si_03_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Toys-8" class="mfp-hide">
 									<a href="images/img/Si Toy/Si_03_01.jpg"></a>
 									<a href="images/img/Si Toy/Si_03_02.jpg"></a>
 									<a href="images/img/Si Toy/Si_03_03.jpg"></a>
-									<a href="images/img/Si Toy/Si_03_Concept.jpg"></a>							
+									<a href="images/img/Si Toy/Si_03_Concept.jpg"></a>
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SiToy</a>
+								<span class="name">SiToy</span>
 							</div>
 						</div>
 
-<!--					SiToy-->
+						<!--					SiToy-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-9" class="has-popup-gallery">
 									<img src="images/img/Si Toy/Si_04_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Toys-9" class="mfp-hide">
 									<a href="images/img/Si Toy/Si_04_01.jpg"></a>
 									<a href="images/img/Si Toy/Si_04_02.jpg"></a>
 									<a href="images/img/Si Toy/Si_04_03.jpg"></a>
-									<a href="images/img/Si Toy/Si_04_Concept.jpg"></a>								
+									<a href="images/img/Si Toy/Si_04_Concept.jpg"></a>
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SiToy</a>
+								<span class="name">SiToy</span>
 							</div>
 						</div>
 
-<!--					SiToy-->
+						<!--					SiToy-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-10" class="has-popup-gallery">
 									<img src="images/img/Si Toy/Si_05_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Toys-10" class="mfp-hide">
 									<a href="images/img/Si Toy/Si_05_01.jpg"></a>
 									<a href="images/img/Si Toy/Si_05_02.jpg"></a>
 									<a href="images/img/Si Toy/Si_05_03.jpg"></a>
-									<a href="images/img/Si Toy/Si_05_Concept.jpg"></a>									
+									<a href="images/img/Si Toy/Si_05_Concept.jpg"></a>
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SiToy</a>
+								<span class="name">SiToy</span>
 							</div>
 						</div>
 
-<!--					SiToy-->
+						<!--					SiToy-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-11" class="has-popup-gallery">
 									<img src="images/img/Si Toy/Si_06_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Toys-11" class="mfp-hide">
 									<a href="images/img/Si Toy/Si_06_01.jpg"></a>
@@ -569,16 +653,16 @@ img.mfp-img {
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SiToy</a>
+								<span class="name">SiToy</span>
 							</div>
 						</div>
 
-<!--					Razer-Sneki Snek-->
+						<!--					Razer-Sneki Snek-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-6" class="has-popup-gallery">
 									<img src="images/img/Razer-Sneki Snek/Razer_SnekiSnek_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-6" class="mfp-hide">
 									<a href="images/img/Razer-Sneki Snek/Razer_SnekiSnek_01.jpg"></a>
@@ -587,21 +671,22 @@ img.mfp-img {
 									<a href="images/img/Razer-Sneki Snek/Razer_SnekiSnek_02.webp"></a>
 									<a href="images/img/Razer-Sneki Snek/Razer_SnekiSnek_03.webp"></a>
 									<a href="images/img/Razer-Sneki Snek/Razer_SnekiSnek_04.webp"></a>
-									
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Razer-Sneki Snek</a>
+								<span class="name">Razer-Sneki Snek</span>
 							</div>
 						</div>
 
-<!--					SteelSeries-World of Warcraft-->
+						<!--					SteelSeries-World of Warcraft-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-5" class="has-popup-gallery">
-									<img src="images/img/SteelSeries-World of Warcraft/SteelSeries_WoW_Thumb.jpg" alt="" />
-									
+									<img src="images/img/SteelSeries-World of Warcraft/SteelSeries_WoW_Thumb.jpg"
+										alt="" />
+
 								</a>
 								<div id="Keycaps-5" class="mfp-hide">
 									<a href="images/img/SteelSeries-World of Warcraft/SteelSeries_WoW_01.jpg"></a>
@@ -609,23 +694,23 @@ img.mfp-img {
 									<a href="images/img/SteelSeries-World of Warcraft/W_02.jpg"></a>
 									<a href="images/img/SteelSeries-World of Warcraft/SteelSeries_WoW_02.jpg"></a>
 									<a href="images/img/SteelSeries-World of Warcraft/SteelSeries_WoW_03.jpg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">SteelSeries-World of Warcraft</a>
+								<span class="name">SteelSeries-World of Warcraft</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					LOTR™ Gondor-->
+						<!--					LOTR™ Gondor-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-3" class="has-popup-gallery">
 									<img src="images/img/LOTR™ Gondor/LOTR_Gondor_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-3" class="mfp-hide">
 									<a href="images/img/LOTR™ Gondor/LOTR_Gondor_01.jpg"></a>
@@ -641,22 +726,22 @@ img.mfp-img {
 									<a href="images/img/LOTR™ Gondor/LOTR_Gondor_05.jpg"></a>
 									<a href="images/img/LOTR™ Gondor/LOTR_Gondor_06.jpg"></a>
 									<a href="images/img/LOTR™ Gondor/LOTR_Gondor_07.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">LOTR™ Gondor</a>
+								<span class="name">LOTR™ Gondor</span>
 							</div>
 						</div>
 
-<!--					LOTR™ Dwarven-->
+						<!--					LOTR™ Dwarven-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-2" class="has-popup-gallery">
 									<img src="images/img/LOTR™ Dwarven/LOTR_Dwarven_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-2" class="mfp-hide">
 									<a href="images/img/LOTR™ Dwarven/LOTR_Dwarven_01.jpg"></a>
@@ -671,22 +756,22 @@ img.mfp-img {
 									<a href="images/img/LOTR™ Dwarven/D_05.jpg"></a>
 									<a href="images/img/LOTR™ Dwarven/LOTR_Dwarven_06.jpg"></a>
 									<a href="images/img/LOTR™ Dwarven/LOTR_Dwarven_07.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">LOTR™ Dwarven</a>
+								<span class="name">LOTR™ Dwarven</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					Pokemon Batch 13-->
+						<!--					Pokemon Batch 13-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-15" class="has-popup-gallery">
 									<img src="images/img/Pokemon Batch 13/PKMB13_Thumb.jpeg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-15" class="mfp-hide">
 									<a href="images/img/Pokemon Batch 13/PKMB13_Thumb.jpeg"></a>
@@ -695,23 +780,23 @@ img.mfp-img {
 									<a href="images/img/Pokemon Batch 13/PKMB13_01.jpeg"></a>
 									<a href="images/img/Pokemon Batch 13/PKMB13_02.jpeg"></a>
 									<a href="images/img/Pokemon Batch 13/PKMB13_03.jpeg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Pokemon Batch 13</a>
+								<span class="name">Pokemon Batch 13</span>
 							</div>
 						</div>
-						
-<!--					Pokemon Batch 12-->
+
+						<!--					Pokemon Batch 12-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-14" class="has-popup-gallery">
 									<img src="images/img/Pokemon Batch 12/PKMB12_Thumb.jpeg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-14" class="mfp-hide">
 									<a href="images/img/Pokemon Batch 12/PKMB12_Thumb.jpeg"></a>
@@ -741,174 +826,179 @@ img.mfp-img {
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Pokemon Batch 12</a>
+								<span class="name">Pokemon Batch 12</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					Greninja Artisan Lamp-->
+						<!--					Greninja Artisan Lamp-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-4" class="has-popup-gallery">
 									<img src="images/img/Greninja Artisan Lamp/GreninjaArtisanLamp_Thumb.webp" alt="" />
-									
+
 								</a>
 								<div id="Toys-4" class="mfp-hide">
 									<a href="images/img/Greninja Artisan Lamp/GreninjaArtisanLamp_01.webp"></a>
 									<a href="images/img/Greninja Artisan Lamp/GreninjaArtisanLamp_02.webp"></a>
 									<a href="images/img/Greninja Artisan Lamp/GreninjaArtisanLamp_03.webp"></a>
 									<a href="images/img/Greninja Artisan Lamp/GreninjaArtisanLamp_04.webp"></a>
-									
-									
-									
-									
+
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Mega Charizard X Artisan Lamp</a>
+								<span class="name">Greninja Artisan Lamp</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					Mega Charizard X Artisan Lamp-->
+						<!--					Mega Charizard X Artisan Lamp-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-3" class="has-popup-gallery">
-									<img src="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_Thumb.webp" alt="" />
-									
+									<img src="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_Thumb.webp"
+										alt="" />
+
 								</a>
 								<div id="Toys-3" class="mfp-hide">
-									<a href="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_01.webp"></a>
-									<a href="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_02.webp"></a>
-									<a href="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_03.webp"></a>
-									
-									
-									
+									<a
+										href="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_01.webp"></a>
+									<a
+										href="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_02.webp"></a>
+									<a
+										href="images/img/Mega Charizard X Artisan Lamp/MegaCharizardXArtisanLamp_03.webp"></a>
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Mega Charizard X Artisan Lamp</a>
+								<span class="name">Mega Charizard X Artisan Lamp</span>
 							</div>
 						</div>
-						
-<!--					Charizard Artisan Lamp-->
+
+						<!--					Charizard Artisan Lamp-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-2" class="has-popup-gallery">
-									<img src="images/img/Charizard Artisan Lamp/CharizardArtisanLamp_Thumb.webp" alt="" />
-									
+									<img src="images/img/Charizard Artisan Lamp/CharizardArtisanLamp_Thumb.webp"
+										alt="" />
+
 								</a>
 								<div id="Toys-2" class="mfp-hide">
 									<a href="images/img/Charizard Artisan Lamp/CharizardArtisanLamp_01.webp"></a>
 									<a href="images/img/Charizard Artisan Lamp/CharizardArtisanLamp_02.webp"></a>
 									<a href="images/img/Charizard Artisan Lamp/CharizardArtisanLamp_03.webp"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Charizard Artisan Lamp</a>
+								<span class="name">Charizard Artisan Lamp</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					Gengar Artisan Lamp-->
+						<!--					Gengar Artisan Lamp-->
 						<div class="box-item f-Toys">
 							<div class="image">
 								<a href="#Toys-1" class="has-popup-gallery">
 									<img src="images/img/Gengar Artisan Lamp/GengarArtisanLamp_Thumb.jpeg" alt="" />
-									
+
 								</a>
 								<div id="Toys-1" class="mfp-hide">
 									<a href="images/img/Gengar Artisan Lamp/GengarArtisanLamp_01.jpeg"></a>
 									<a href="images/img/Gengar Artisan Lamp/GengarArtisanLamp_02.jpeg"></a>
 									<a href="images/img/Gengar Artisan Lamp/GengarArtisanLamp_03.jpeg"></a>
 									<a href="images/img/Gengar Artisan Lamp/GengarArtisanLamp_04.jpeg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Toys</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Gengar Artisan Lamp</a>
+								<span class="name">Gengar Artisan Lamp</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					Oak’s Lab Nomad-->
+						<!--					Oak’s Lab Nomad-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-13" class="has-popup-gallery">
 									<img src="images/img/Oak’s Lab Nomad/OLM_Thumb.jpeg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-13" class="mfp-hide">
 									<a href="images/img/Oak’s Lab Nomad/OLM_01.jpeg"></a>
 									<a href="images/img/Oak’s Lab Nomad/OLM_02.jpeg"></a>
 									<a href="images/img/Oak’s Lab Nomad/OLM_03.jpeg"></a>
 									<a href="images/img/Oak’s Lab Nomad/OLM_04.jpeg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Oak’s Lab Nomad</a>
+								<span class="name">Oak’s Lab Nomad</span>
 							</div>
 						</div>
-						
-<!--					Joy’s Care Nomad-->
+
+						<!--					Joy’s Care Nomad-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-12" class="has-popup-gallery">
 									<img src="images/img/Joy’s Care Nomad/JCN_Thumb.jpeg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-12" class="mfp-hide">
 									<a href="images/img/Joy’s Care Nomad/JCN_01.jpeg"></a>
 									<a href="images/img/Joy’s Care Nomad/JCN_02.jpeg"></a>
 									<a href="images/img/Joy’s Care Nomad/JCN_03.jpeg"></a>
 									<a href="images/img/Joy’s Care Nomad/JCN_04.jpeg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Joy’s Care Nomad</a>
+								<span class="name">Joy’s Care Nomad</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					PKM Center-->
+						<!--					PKM Center-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-11" class="has-popup-gallery">
 									<img src="images/img/PKM Center/PKMCenter_Thumb.webp" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-11" class="mfp-hide">
 									<a href="images/img/PKM Center/PKMCenter_03.webp"></a>
 									<a href="images/img/PKM Center/PKMCenter_01.webp"></a>
 									<a href="images/img/PKM Center/PKMCenter_02.webp"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">PKM Center</a>
+								<span class="name">PKM Center</span>
 							</div>
-						</div>	
-						
-<!--					Dreamy Mon-->
+						</div>
+
+						<!--					Dreamy Mon-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-16" class="has-popup-gallery">
 									<img src="images/img/Dreamy Mon/DreamyMon_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-16" class="mfp-hide">
 									<a href="images/img/Dreamy Mon/DreamyMon_Thumb.jpg"></a>
@@ -922,23 +1012,23 @@ img.mfp-img {
 									<a href="images/img/Dreamy Mon/DreamyMon_08.jpeg"></a>
 									<a href="images/img/Dreamy Mon/DreamyMon_09.jpeg"></a>
 									<a href="images/img/Dreamy Mon/DreamyMon_10.jpeg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Dreamy Mon</a>
+								<span class="name">Dreamy Mon</span>
 							</div>
-						</div>						
+						</div>
 
-<!--					Mario Kart-->
+						<!--					Mario Kart-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-10" class="has-popup-gallery">
 									<img src="images/img/Mario Kart/MarioKart_Thumb.jpeg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-10" class="mfp-hide">
 									<a href="images/img/Mario Kart/MarioKart_07.jpeg"></a>
@@ -948,24 +1038,24 @@ img.mfp-img {
 									<a href="images/img/Mario Kart/MarioKart_04.jpeg"></a>
 									<a href="images/img/Mario Kart/MarioKart_05.jpeg"></a>
 									<a href="images/img/Mario Kart/MarioKart_06.jpeg"></a>
-									
-									
-									
-									
+
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Mario Kart</a>
+								<span class="name">Mario Kart</span>
 							</div>
 						</div>
 
-<!--					Nuka-Cola™-->
+						<!--					Nuka-Cola™-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-9" class="has-popup-gallery">
 									<img src="images/img/Nuka-Cola™/NukaCola_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-9" class="mfp-hide">
 									<a href="images/img/Nuka-Cola™/NukaCola_01.jpg"></a>
@@ -976,46 +1066,47 @@ img.mfp-img {
 									<a href="images/img/Nuka-Cola™/NukaCola_06.webp"></a>
 									<a href="images/img/Nuka-Cola™/NukaCola_07.webp"></a>
 
-							
-									
-									
-									
+
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Nuka-Cola™</a>
+								<span class="name">Nuka-Cola™</span>
 							</div>
 						</div>
 
-<!--					Yugioh Millennium items-->
+						<!--					Yugioh Millennium items-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-8" class="has-popup-gallery">
-									<img src="images/img/Yugioh Millennium items/Yugioh_Millennium items_Thumb.jpg" alt="" />
-									
+									<img src="images/img/Yugioh Millennium items/Yugioh_Millennium items_Thumb.jpg"
+										alt="" />
+
 								</a>
 								<div id="Keycaps-8" class="mfp-hide">
 									<a href="images/img/Yugioh Millennium items/Yugioh_Millennium items_01.jpg"></a>
 									<a href="images/img/Yugioh Millennium items/Yugioh_Millennium items_02.jpg"></a>
 									<a href="images/img/Yugioh Millennium items/Yugioh_Millennium items_03.jpg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Yugioh Millennium items</a>
+								<span class="name">Yugioh Millennium items</span>
 							</div>
 						</div>
 
-<!--					LOTR™ Twin Flames-->
+						<!--					LOTR™ Twin Flames-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-7" class="has-popup-gallery">
 									<img src="images/img/LOTR™ Twin Flames/LOTR_TwinFlames_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-7" class="mfp-hide">
 									<a href="images/img/LOTR™ Twin Flames/LOTR_TwinFlames_01.jpg"></a>
@@ -1023,23 +1114,23 @@ img.mfp-img {
 									<a href="images/img/LOTR™ Twin Flames/LOTR_TwinFlames_03.jpg"></a>
 									<a href="images/img/LOTR™ Twin Flames/LOTR_TwinFlames_04.jpg"></a>
 									<a href="images/img/LOTR™ Twin Flames/LOTR_TwinFlames_05.jpg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">LOTR™ Twin Flames</a>
+								<span class="name">LOTR™ Twin Flames</span>
 							</div>
 						</div>
 
-<!--					LOTR™ Elvish-->
+						<!--					LOTR™ Elvish-->
 						<div class="box-item f-Keycaps f-2D">
 							<div class="image">
 								<a href="#Keycaps-18" class="has-popup-gallery">
 									<img src="images/img/LOTR™ Elvish/LOTR_Elvish_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-18" class="mfp-hide">
 									<a href="images/img/LOTR™ Elvish/LOTR_ELVISH.jpg"></a>
@@ -1047,45 +1138,45 @@ img.mfp-img {
 									<a href="images/img/LOTR™ Elvish/LOTR_ELVISH_02.jpg"></a>
 									<a href="images/img/LOTR™ Elvish/LOTR_ELVISH_03.jpg"></a>
 									<a href="images/img/LOTR™ Elvish/LOTR_ELVISH_04.jpg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">LOTR™ Elvish</a>
+								<span class="name">LOTR™ Elvish</span>
 							</div>
 						</div>
 
-<!--					LOTR Bridge of Khazad-dûm™-->
+						<!--					LOTR Bridge of Khazad-dûm™-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-4" class="has-popup-gallery">
 									<img src="images/img/LOTR Bridge of Khazad-dûm™/LOTR_BoK_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-4" class="mfp-hide">
 									<a href="images/img/LOTR Bridge of Khazad-dûm™/LOTR_BoK_Thumb_01.jpg"></a>
 									<a href="images/img/LOTR Bridge of Khazad-dûm™/LOTR_BoK_Thumb_02.jpg"></a>
 									<a href="images/img/LOTR Bridge of Khazad-dûm™/LOTR_BoK_Thumb_03.jpg"></a>
-									
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">LOTR Bridge of Khazad-dûm™</a>
+								<span class="name">LOTR Bridge of Khazad-dûm™</span>
 							</div>
 						</div>
 
-<!--					Frosty Van-->
+						<!--					Frosty Van-->
 						<div class="box-item f-Keycaps">
 							<div class="image">
 								<a href="#Keycaps-1" class="has-popup-gallery">
 									<img src="images/img/Frosty Van/FrostyVan_Thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="Keycaps-1" class="mfp-hide">
 									<a href="images/img/Frosty Van/FrostyVan.jpg"></a>
@@ -1095,22 +1186,22 @@ img.mfp-img {
 									<a href="images/img/Frosty Van/FrostyVan_04.jpg"></a>
 									<a href="images/img/Frosty Van/FrostyVan_05.jpg"></a>
 									<a href="images/img/Frosty Van/FrostyVan_06.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">Keycaps</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Frosty Van</a>
+								<span class="name">Frosty Van</span>
 							</div>
 						</div>
 
-<!--					Everyday Sculpt-->						
+						<!--					Everyday Sculpt-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-8" class="has-popup-gallery">
 									<img src="images/img/EverydaySculpt/everyday_sculpt_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-8" class="mfp-hide">
 									<a href="images/img/EverydaySculpt/everyday_sculpt_001.jpg"></a>
@@ -1127,66 +1218,66 @@ img.mfp-img {
 									<a href="images/img/EverydaySculpt/everyday_sculpt_012.jpg"></a>
 									<a href="images/img/EverydaySculpt/everyday_sculpt_013.jpg"></a>
 									<a href="images/img/EverydaySculpt/everyday_sculpt_014.jpg"></a>
-					
-									
-									
+
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">EverydaySculpt</a>
+								<span class="name">EverydaySculpt</span>
 							</div>
 						</div>
-						
-<!--					M9-->						
+
+						<!--					M9-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-7" class="has-popup-gallery">
 									<img src="images/img/M9/M9_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-7" class="mfp-hide">
 									<a href="images/img/M9/M9_01.jpg"></a>
 									<a href="images/img/M9/M9_02.jpg"></a>
 									<a href="images/img/M9/M9_03.jpg"></a>
 									<a href="images/img/M9/M9_04.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">M9 Bayonet</a>
+								<span class="name">M9 Bayonet</span>
 							</div>
 						</div>
-						
-<!--					Castronaut-->						
+
+						<!--					Castronaut-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-6" class="has-popup-gallery">
 									<img src="images/img/castronaut/castronaut_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-6" class="mfp-hide">
 									<a href="images/img/castronaut/castronaut01.jpg"></a>
 									<a href="images/img/castronaut/castronaut02.jpg"></a>
 									<a href="images/img/castronaut/castronaut03.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Castronaut</a>
+								<span class="name">Castronaut</span>
 							</div>
 						</div>
 
-<!--					Nun-->						
+						<!--					Nun-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-5" class="has-popup-gallery">
 									<img src="images/img/Nun/Nun_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-5" class="mfp-hide">
 									<a href="images/img/Nun/Nun_01.jpg"></a>
@@ -1198,17 +1289,17 @@ img.mfp-img {
 									<a href="images/img/Nun/Nun_08.jpg"></a>
 									<a href="images/img/Nun/Nun_03.jpg"></a>
 
-									
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Nun - Sculpting</a>
+								<span class="name">Nun - Sculpting</span>
 							</div>
-						</div>						
-						
-						
-<!--					Ruaf x Thor-->						
+						</div>
+
+
+						<!--					Ruaf x Thor-->
 						<div class="box-item f-links">
 							<div class="image">
 								<a href="#popup-2" class="has-popup-media">
@@ -1230,46 +1321,47 @@ img.mfp-img {
 								<div class="content">
 									<div class="image">
 										<img src="images/img/RxT/RxT_thumb1.jpg" alt="">
-										</div>
+									</div>
 									<div class="desc">
 										<div class="category">Animation - Project</div>
 										<h4>RuafXThor</h4>
 										<p>
 											A project I made with my friend to graduate in Animation sem.
 										</p>
-										<a href="https://www.facebook.com/100007908789687/posts/3388570261416567/?mibextid=cr9u03" target="_blank" class="btn" data-text="View Project">View Project</a>
+										<a href="https://www.facebook.com/100007908789687/posts/3388570261416567/?mibextid=cr9u03"
+											target="_blank" class="btn" data-text="View Project">View Project</a>
 									</div>
 								</div>
 							</div>
 						</div>
-						
-<!--					Handgun-->						
+
+						<!--					Handgun-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-4" class="has-popup-gallery">
 									<img src="images/img/HandgunXD9/HandgunXD9_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-4" class="mfp-hide">
 									<a href="images/img/HandgunXD9/HandgunXD9_01.jpg"></a>
 									<a href="images/img/HandgunXD9/HandgunXD9_02.jpg"></a>
 									<a href="images/img/HandgunXD9/HandgunXD9_03.jpg"></a>
 
-									
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Handgun</a>
+								<span class="name">Handgun</span>
 							</div>
 						</div>
 
-<!--    				Study x copy -->
+						<!--    				Study x copy -->
 						<div class="box-item f-2D">
 							<div class="image">
 								<a href="#2D-2" class="has-popup-gallery">
 									<img src="images/img/StudyxCopy/StudyxCopy_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="2D-2" class="mfp-hide">
 									<a href="images/img/StudyxCopy/Windgirl_DaoLe1.jpg"></a>
@@ -1279,23 +1371,23 @@ img.mfp-img {
 									<a href="images/img/StudyxCopy/Hands1.jpg"></a>
 									<a href="images/img/StudyxCopy/Wintergoat1.jpg"></a>
 									<a href="images/img/StudyxCopy/Winterfox1.jpg"></a>
-									<a href="images/img/StudyxCopy/Winterredpanda1.jpg"></a>		
+									<a href="images/img/StudyxCopy/Winterredpanda1.jpg"></a>
 
-									
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">2D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Study and maybe copy too</a>
+								<span class="name">Study and maybe copy too</span>
 							</div>
 						</div>
 
-<!--					Revolver-->						
+						<!--					Revolver-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-3" class="has-popup-gallery">
 									<img src="images/img/Revolver/Revolver_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-3" class="mfp-hide">
 									<a href="images/img/Revolver/Revolver_1.jpg"></a>
@@ -1305,21 +1397,21 @@ img.mfp-img {
 									<a href="images/img/Revolver/Revolver_5.jpg"></a>
 									<a href="images/img/Revolver/Revolver_6.jpg"></a>
 
-									
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Revolver</a>
+								<span class="name">Revolver</span>
 							</div>
 						</div>
 
-<!--					KNOX-->
+						<!--					KNOX-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-2" class="has-popup-gallery">
 									<img src="images/img/KNOX/KNOX_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-2" class="mfp-hide">
 									<a href="images/img/KNOX/KNOX_1.jpg"></a>
@@ -1340,21 +1432,21 @@ img.mfp-img {
 									<a href="images/img/KNOX/KNOX_16.jpg"></a>
 									<a href="images/img/KNOX/KNOX_17.jpg"></a>
 
-									
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">KNOX</a>
+								<span class="name">KNOX</span>
 							</div>
 						</div>
 
-<!--					DATNTE-->
+						<!--					DATNTE-->
 						<div class="box-item f-3D">
 							<div class="image">
 								<a href="#3D-1" class="has-popup-gallery">
 									<img src="images/img/DATNTE/DATNTE_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="3D-1" class="mfp-hide">
 									<a href="images/img/DATNTE/DATNTE_1.jpg"></a>
@@ -1373,17 +1465,17 @@ img.mfp-img {
 									<a href="images/img/DATNTE/DATNTE_14.jpg"></a>
 									<a href="images/img/DATNTE/DATNTE_15.jpg"></a>
 									<a href="images/img/DATNTE/DATNTE_16.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">3D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">DATNTE</a>
+								<span class="name">DATNTE</span>
 							</div>
 						</div>
-						
-<!--						Light-->						
+
+						<!--						Light-->
 						<div class="box-item f-links">
 							<div class="image">
 								<a href="#popup-1" class="has-popup-media">
@@ -1405,25 +1497,26 @@ img.mfp-img {
 								<div class="content">
 									<div class="image">
 										<img src="images/img/LOD/LOD_thumb.jpg" alt="">
-										</div>
+									</div>
 									<div class="desc">
 										<div class="category">3D - Project</div>
 										<h4>Light - Olden World</h4>
 										<p>
 											A project I made with my friend to graduate in 3D sem.
 										</p>
-										<a href="https://www.behance.net/gallery/141379407/D-an-sem-3-LIGHT" target="_blank" class="btn" data-text="View Project">View Project</a>
+										<a href="https://www.behance.net/gallery/141379407/D-an-sem-3-LIGHT"
+											target="_blank" class="btn" data-text="View Project">View Project</a>
 									</div>
 								</div>
 							</div>
 						</div>
 
-<!--					Light-->
+						<!--					Light-->
 						<div class="box-item f-2D">
 							<div class="image">
 								<a href="#2D-1" class="has-popup-gallery">
 									<img src="images/img/LightProject/LightProject_thumb.jpg" alt="" />
-									
+
 								</a>
 								<div id="2D-1" class="mfp-hide">
 									<a href="images/img/LightProject/LightProject_1.jpg"></a>
@@ -1433,27 +1526,27 @@ img.mfp-img {
 									<a href="images/img/LightProject/LightProject_5.jpg"></a>
 									<a href="images/img/LightProject/LightProject_6.jpg"></a>
 									<a href="images/img/LightProject/LightProject_7.jpg"></a>
-									
-									
+
+
 								</div>
 							</div>
 							<div class="desc">
 								<div class="category">2D</div>
-								<a href="#gallery-1" class="name has-popup-gallery">Light of The Floris (Hollow knight)</a>
+								<span class="name">Light of The Floris (Hollow knight)</span>
 							</div>
 						</div>
 
 
-											
+
 					</div>
 
 					<div class="clear"></div>
 				</div>
 			</div>
 
-			
 
-<!-- Contacts Info -->
+
+			<!-- Contacts Info -->
 			<div class="section contacts" id="section-contacts">
 				<div class="content">
 					<div class="title">
@@ -1471,215 +1564,206 @@ img.mfp-img {
 							<div class="icon"><span class="ion ion-email"></span></div>
 							<div class="name">Email</div>
 							<p>
-<!--								<a href="mailto:anhle@duck.com">anhle@duck.com</a>-->anhle@duck.com
+								<!--								<a href="mailto:anhle@duck.com">anhle@duck.com</a>-->anhle@duck.com
 							</p>
 						</div>
 						<div class="service-item">
 							<div class="icon"><span class="ion ion-ios-list-outline"></span></div>
 							<div class="name">Linktree</div>
 							<p>
-									  <a href="https://linktr.ee/anhle101" target="_blank">linktr.ee/anhle101</a>
+								<a href="https://linktr.ee/anhle101" target="_blank">linktr.ee/anhle101</a>
 							</p>
 						</div>
 					</div>
 					<div class="contact_form">
 						<form action="https://formsubmit.co/anhle@duck.com" method="post">
-							<div class="group-val">
-								<input type="text" name="name" placeholder="Name" />
-							</div>
-							<div class="group-val">
-								<input type="text" name="email" placeholder="Email" />
-							</div>
-							<div class="group-val ct-gr">
-								<textarea name="message" placeholder="Message"></textarea>
-							</div>
-							
-							
-							<a><button href="#" class="btn fill" data-text="Send Message"  type="submit">Send Message</button></a>
-							
-							<input type="hidden" name="_next" value="https://anhle101.github.io/portfolio/thanks.html">
-							
-							
-							
-						</form>
-						
-						
+  <div class="group-val"><input type="text" name="name" placeholder="Name" required /></div>
+  <div class="group-val"><input type="email" name="email" placeholder="Email" required /></div>
+  <div class="group-val ct-gr"><textarea name="message" placeholder="Message" required></textarea></div>
+
+  <button type="submit" class="btn fill" data-text="Send Message">Send Message</button>
+
+  <input type="hidden" name="_next" value="https://anhle101.github.io/portfolio/thanks.html">
+</form>
+
+
 					</div>
 				</div>
 			</div>
-		
+
 		</div>
-		
-		
-		
+
+
+
 		<!-- Lines -->
 		<div class="line top"></div>
 		<div class="line bottom"></div>
 		<div class="line left"></div>
 		<div class="line right"></div>
-		
+
 	</div>
-	
+
 	<!-- jQuery Scripts -->
-    <script src="js/jquery.min.js"></script>
+	<script src="js/jquery.min.js"></script>
 	<script src="js/jquery.validate.js"></script>
 	<script src="js/typed.js"></script>
 	<script src="js/magnific-popup.js"></script>
 	<script src="js/imagesloaded.pkgd.js"></script>
 	<script src="js/isotope.pkgd.js"></script>
-	
+
 	<!-- Main Scripts -->
 	<script src="js/glitche-scripts.js"></script>
 
-<script>
-(function ($) {
-  var THRESHOLD = 60;            /* vuốt tối thiểu bao nhiêu px thì chuyển ảnh */
-  var sx, sy, st, dx = 0, $img = null;
-  var active = false, busy = false, axis = null, suppressUntil = 0;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	<script>
+		(function ($) {
+			var THRESHOLD = 60;            /* vuốt tối thiểu bao nhiêu px thì chuyển ảnh */
+			var sx, sy, st, dx = 0, $img = null;
+			var active = false, busy = false, axis = null, suppressUntil = 0;
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* chỉ lấy cái HÌNH, không lấy nút X hay số thứ tự */
-  function img() { return $('.mfp-wrap img.mfp-img'); }
+			/* chỉ lấy cái HÌNH, không lấy nút X hay số thứ tự */
+			function img() { return $('.mfp-wrap img.mfp-img'); }
 
-  function move($el, x, opacity, ms, ease) {
-    $el.css({
-      transition: ms ? 'transform ' + ms + 'ms ' + ease + ', opacity ' + ms + 'ms ' + ease : 'none',
-      transform: 'translate3d(' + x + 'px,0,0)',
-      opacity: opacity
-    });
-  }
-  function clear($el) { $el.css({ transition: '', transform: '', opacity: '' }); }
+			function move($el, x, opacity, ms, ease) {
+				$el.css({
+					transition: ms ? 'transform ' + ms + 'ms ' + ease + ', opacity ' + ms + 'ms ' + ease : 'none',
+					transform: 'translate3d(' + x + 'px,0,0)',
+					opacity: opacity
+				});
+			}
+			function clear($el) { $el.css({ transition: '', transform: '', opacity: '' }); }
 
-  /* chặn bôi đen chữ và kéo chữ khi đang thao tác trong popup */
-  $(document).on('selectstart dragstart', function (e) {
-    if ($(e.target).closest('.mfp-wrap').length) e.preventDefault();
-  });
+			/* chặn bôi đen chữ và kéo chữ khi đang thao tác trong popup */
+			$(document).on('selectstart dragstart', function (e) {
+				if ($(e.target).closest('.mfp-wrap').length) e.preventDefault();
+			});
 
-  /* 1. chạm xuống */
-  $(document).on('pointerdown', '.mfp-wrap', function (e) {
-    var o = e.originalEvent;
-    if (busy || !o.isPrimary || (o.pointerType === 'mouse' && o.button !== 0)) return;
-    if ($(o.target).closest('.mfp-close, .mfp-arrow').length) return;
-    var inst = $.magnificPopup.instance;
-    if (!inst || !inst.isOpen || inst.items.length < 2) return;
-    $img = img();
-    if (!$img.length) return;
-    if (window.getSelection) window.getSelection().removeAllRanges();
-    sx = o.clientX; sy = o.clientY; st = Date.now();
-    dx = 0; axis = null; active = true;
-  });
+			/* 1. chạm xuống */
+			$(document).on('pointerdown', '.mfp-wrap', function (e) {
+				var o = e.originalEvent;
+				if (busy || !o.isPrimary || (o.pointerType === 'mouse' && o.button !== 0)) return;
+				if ($(o.target).closest('.mfp-close, .mfp-arrow').length) return;
+				var inst = $.magnificPopup.instance;
+				if (!inst || !inst.isOpen || inst.items.length < 2) return;
+				$img = img();
+				if (!$img.length) return;
+				if (window.getSelection) window.getSelection().removeAllRanges();
+				sx = o.clientX; sy = o.clientY; st = Date.now();
+				dx = 0; axis = null; active = true;
+			});
 
-  /* 2. kéo: hình bám theo ngón tay */
-  $(document).on('pointermove', function (e) {
-    if (!active) return;
-    var o = e.originalEvent;
-    dx = o.clientX - sx;
-    var dy = o.clientY - sy;
-    if (!axis) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    }
-    if (axis !== 'x') return;
-    move($img, dx, 1 - Math.min(Math.abs(dx) / window.innerWidth, 0.6), 0);
-  });
+			/* 2. kéo: hình bám theo ngón tay */
+			$(document).on('pointermove', function (e) {
+				if (!active) return;
+				var o = e.originalEvent;
+				dx = o.clientX - sx;
+				var dy = o.clientY - sy;
+				if (!axis) {
+					if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+					axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+				}
+				if (axis !== 'x') return;
+				move($img, dx, 1 - Math.min(Math.abs(dx) / window.innerWidth, 0.6), 0);
+			});
 
-  /* 3. nhả tay: chuyển ảnh hoặc bật về chỗ cũ */
-  function finish() {
-    if (!active) return;
-    active = false;
-    if (axis !== 'x') return;
-    suppressUntil = Date.now() + 400;
+			/* 3. nhả tay: chuyển ảnh hoặc bật về chỗ cũ */
+			function finish() {
+				if (!active) return;
+				active = false;
+				if (axis !== 'x') return;
+				suppressUntil = Date.now() + 400;
 
-    var $out = $img;
-    var w = window.innerWidth;
-    var fast = Math.abs(dx) / Math.max(Date.now() - st, 1) > 0.5;
-    var commit = Math.abs(dx) > THRESHOLD || (fast && Math.abs(dx) > 25);
+				var $out = $img;
+				var w = window.innerWidth;
+				var fast = Math.abs(dx) / Math.max(Date.now() - st, 1) > 0.5;
+				var commit = Math.abs(dx) > THRESHOLD || (fast && Math.abs(dx) > 25);
 
-    if (!commit) {
-      var back = reduce ? 0 : 220;
-      move($out, 0, 1, back, 'ease-out');
-      setTimeout(function () { clear($out); }, back + 20);
-      return;
-    }
+				if (!commit) {
+					var back = reduce ? 0 : 220;
+					move($out, 0, 1, back, 'ease-out');
+					setTimeout(function () { clear($out); }, back + 20);
+					return;
+				}
 
-    var dir = dx < 0 ? -1 : 1;           /* -1: vuốt trái, sang ảnh sau */
-    var outMs = reduce ? 0 : 160;
-    var inMs  = reduce ? 0 : 260;
-    busy = true;
+				var dir = dx < 0 ? -1 : 1;           /* -1: vuốt trái, sang ảnh sau */
+				var outMs = reduce ? 0 : 160;
+				var inMs = reduce ? 0 : 260;
+				busy = true;
 
-    move($out, dir * w * 0.6, 0, outMs, 'ease-in');       /* hình cũ trượt ra */
+				move($out, dir * w * 0.6, 0, outMs, 'ease-in');       /* hình cũ trượt ra */
 
-    setTimeout(function () {
-      var inst = $.magnificPopup.instance;
-      if (!inst || !inst.isOpen) { busy = false; return; }
+				setTimeout(function () {
+					var inst = $.magnificPopup.instance;
+					if (!inst || !inst.isOpen) { busy = false; return; }
 
-      if (dir < 0) { inst.next(); } else { inst.prev(); }
-      clear($out);                                         /* trả hình cũ về nguyên trạng để lần sau không bị mất */
+					if (dir < 0) { inst.next(); } else { inst.prev(); }
+					clear($out);                                         /* trả hình cũ về nguyên trạng để lần sau không bị mất */
 
-      var $n = img();
-      move($n, -dir * w * 0.35, 0, 0);                     /* hình mới đứng sẵn phía đối diện */
-      if ($n[0]) $n[0].offsetWidth;                        /* ép trình duyệt vẽ lại */
-      move($n, 0, 1, inMs, 'cubic-bezier(.2,.8,.2,1)');    /* rồi trượt vào giữa */
+					var $n = img();
+					move($n, -dir * w * 0.35, 0, 0);                     /* hình mới đứng sẵn phía đối diện */
+					if ($n[0]) $n[0].offsetWidth;                        /* ép trình duyệt vẽ lại */
+					move($n, 0, 1, inMs, 'cubic-bezier(.2,.8,.2,1)');    /* rồi trượt vào giữa */
 
-      setTimeout(function () { clear($n); busy = false; }, inMs + 20);
-    }, outMs);
-  }
-  $(document).on('pointerup pointercancel', finish);
+					setTimeout(function () { clear($n); busy = false; }, inMs + 20);
+				}, outMs);
+			}
+			$(document).on('pointerup pointercancel', finish);
 
-  /* chặn cú click đi kèm sau khi vuốt, tránh nhảy thêm một ảnh */
-  document.addEventListener('click', function (e) {
-    if (Date.now() < suppressUntil && $(e.target).closest('.mfp-wrap').length) {
-      e.stopPropagation();
-      e.preventDefault();
-    }
-  }, true);
-})(jQuery);
-</script>
-	
+			/* chặn cú click đi kèm sau khi vuốt, tránh nhảy thêm một ảnh */
+			document.addEventListener('click', function (e) {
+				if (Date.now() < suppressUntil && $(e.target).closest('.mfp-wrap').length) {
+					e.stopPropagation();
+					e.preventDefault();
+				}
+			}, true);
+		})(jQuery);
+	</script>
+
 
 	<script>
-(function () {
-  var ids = ['section-resume', 'section-works', 'section-contacts'];
-  var items = document.querySelectorAll('.top-menu ul li');
-  var ticking = false;
-  var settle;
+		(function () {
+			var ids = ['section-resume', 'section-works', 'section-contacts'];
+			var items = document.querySelectorAll('.top-menu ul li');
+			var ticking = false;
+			var settle;
 
-  function update() {
-    var viewH = window.innerHeight;
-    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+			function update() {
+				var viewH = window.innerHeight;
+				var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+				var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
 
-    /* chạm đáy trang (chừa 40px sai số do margin và zoom của trình duyệt) */
-    var atBottom = scrollTop + viewH >= docH - 40;
+				/* chạm đáy trang (chừa 40px sai số do margin và zoom của trình duyệt) */
+				var atBottom = scrollTop + viewH >= docH - 40;
 
-    var current = -1;
-    ids.forEach(function (id, i) {
-      var el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= viewH * 0.4) current = i;
-    });
-    if (atBottom) current = ids.length - 1;
+				var current = -1;
+				ids.forEach(function (id, i) {
+					var el = document.getElementById(id);
+					if (el && el.getBoundingClientRect().top <= viewH * 0.4) current = i;
+				});
+				if (atBottom) current = ids.length - 1;
 
-    items.forEach(function (li, i) {
-      li.classList.toggle('active', i === current);
-    });
-  }
+				items.forEach(function (li, i) {
+					li.classList.toggle('active', i === current);
+				});
+			}
 
-  function onScroll() {
-    /* chạy sau tất cả handler khác trong cùng khung hình */
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(function () { update(); ticking = false; });
-    }
-    /* chạy thêm một lần khi ngừng cuộn, phòng script khác ghi đè muộn */
-    clearTimeout(settle);
-    settle = setTimeout(update, 150);
-  }
+			function onScroll() {
+				/* chạy sau tất cả handler khác trong cùng khung hình */
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(function () { update(); ticking = false; });
+				}
+				/* chạy thêm một lần khi ngừng cuộn, phòng script khác ghi đè muộn */
+				clearTimeout(settle);
+				settle = setTimeout(update, 150);
+			}
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('load', function () { setTimeout(update, 300); });
-})();
-</script>
-	
+			window.addEventListener('scroll', onScroll, { passive: true });
+			window.addEventListener('resize', onScroll);
+			window.addEventListener('load', function () { setTimeout(update, 300); });
+		})();
+	</script>
+
 </body>
+
 </html>

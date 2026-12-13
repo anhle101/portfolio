@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-	
+
 	<!-- Basic -->
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<title>Anh Le - Thanks</title>
 	<meta name="description" content="">
 	<meta name="keywords" content="">
-	
+
 	<!-- Mobile Specific Metas -->
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-	
+
 	<!-- Load Fonts -->
-	<link href='https://fonts.googleapis.com/css?family=Roboto+Mono:400,100,300italic,300,100italic,400italic,500,500italic,700,700italic&amp;subset=latin,cyrillic' rel='stylesheet'>
-	
+	<link
+		href='https://fonts.googleapis.com/css?family=Roboto+Mono:400,100,300italic,300,100italic,400italic,500,500italic,700,700italic&amp;subset=latin,cyrillic'
+		rel='stylesheet'>
+
 	<!-- CSS -->
 	<link rel="stylesheet" href="css/glitche-basic.css" />
 	<link rel="stylesheet" href="css/glitche-layout.css" />
@@ -25,7 +28,7 @@
 		Template RTL
 	-->
 	<!--<link rel="stylesheet" href="css/rtl.css" />-->
-	
+
 	<!--
 		Template Colors
 	-->
@@ -40,35 +43,71 @@
 		Template Dark
 	-->
 	<!--<link rel="stylesheet" href="css/template-dark/dark.css" />-->
-	
-	
+
+
 	<!--[if lt IE 9]>
 	<script src="http://css3-mediaqueries-js.googlecode.com/svn/trunk/css3-mediaqueries.js"></script>
 	<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
 	<![endif]-->
-	
+
 	<!-- Favicons -->
 	<link rel="shortcut icon" href="images/favicons/favicon.ico">
-	
+
+
+
+	<style>
+		/* trang này không có menu, ẩn luôn nút hamburger trên điện thoại */
+		header .head-top .menu-btn {
+			display: none !important;
+		}
+
+		/* canh lề cho trang cảm ơn */
+		.section.started .started-content {
+			width: 100%;
+			max-width: 640px;
+			padding: 0 28px;
+		}
+
+		.section.started .started-content .thanks-text {
+			margin-top: 30px;
+		}
+
+		.section.started .started-content .thanks-text p {
+			margin: 0 0 18px;
+			line-height: 1.8;
+		}
+
+		/* màn hình rất nhỏ: lề rộng hơn một chút */
+		@media (max-width: 400px) {
+			.section.started .started-content {
+				padding: 0 32px;
+			}
+		}
+	</style>
+
+
+
 </head>
 
-<body>	
-	
+<body>
+
 	<!-- Preloader -->
 	<div class="preloader">
 		<div class="centrize full-width">
 			<div class="vertical-center">
 				<div class="pre-inner">
-					<div class="load typing-load"><p>loading...</p></div>
+					<div class="load typing-load">
+						<p>loading...</p>
+					</div>
 					<span class="typed-load"></span>
 				</div>
 			</div>
 		</div>
 	</div>
-	
+
 	<!-- Container -->
 	<div class="container">
-		
+
 		<!-- Header -->
 		<header>
 			<div class="head-top">
@@ -77,52 +116,46 @@
 				</div>
 			</div>
 		</header>
-		
+
 		<!-- Wrapper -->
 		<div class="wrapper">
-		
+
 			<!-- Started -->
 			<div class="section started">
 				<div class="centrize full-width">
 					<div class="vertical-center">
 						<div class="started-content">
 							<div class="h-title glitch-effect" data-text="Thank you!">Thank you!</div>
-					
+
 							<div>
 								<a href="index.html" class="btn fill" data-text="Home Pages">Home Pages</a>
-							</div>					
-							
-							<div>
-								<p>Thanks for contact to me.<br><br>
-
-Rest assured, your email is not lost in the email abyss. I've got it right here in my inbox,<br>
-and I'll be channeling my inner email ninja to craft a reply that's as awesome as your message.
-									
-<br><br>
-
-
-So, hold onto your inbox, because a reply from yours truly is coming your way soon!<br>
-Until then, keep the good vibes flowing and stay fabulous.<br><br>
-
-
-
-Cheers, 🎉🎉🎉<br><br>
-
-It's me, Anh Le.
-								
-								</p>
 							</div>
-							
+
+							<div class="thanks-text">
+								<p>Thanks for contacting me.</p>
+
+								<p>Rest assured, your email is not lost in the email abyss. I've got it right here in my
+									inbox, and I'll be channeling my inner email ninja to craft a reply that's as
+									awesome as your message.</p>
+
+								<p>So, hold onto your inbox, because a reply from yours truly is coming your way soon!
+									Until then, keep the good vibes flowing and stay fabulous.</p>
+
+								<p>Cheers, 🎉🎉🎉</p>
+
+								<p>It's me, Anh Le.</p>
+							</div>
+
 							<span class="typed-bread"></span>
 						</div>
 					</div>
 				</div>
-			</div>			
+			</div>
 		</div>
-		
+
 		<!-- Footer -->
 		<footer>
-<!--
+			<!--
 			<div class="soc">
 				<a target="_blank" href="https://dribbble.com/"><span class="ion ion-social-dribbble"></span></a>
 				<a target="_blank" href="https://twitter.com/"><span class="ion ion-social-twitter"></span></a>
@@ -130,28 +163,29 @@ It's me, Anh Le.
 				<a target="_blank" href="https://www.instagram.com/"><span class="ion ion-social-instagram-outline"></span></a>
 			</div>
 -->
-<!--			<div class="copy">© 2016 Glitche. All rights reserved.</div>-->
+			<!--			<div class="copy">© 2016 Glitche. All rights reserved.</div>-->
 			<div class="clr"></div>
 		</footer>
-		
+
 		<!-- Lines -->
 		<div class="line top"></div>
 		<div class="line bottom"></div>
 		<div class="line left"></div>
 		<div class="line right"></div>
-		
+
 	</div>
-	
+
 	<!-- jQuery Scripts -->
-    <script src="js/jquery.min.js"></script>
+	<script src="js/jquery.min.js"></script>
 	<script src="js/jquery.validate.js"></script>
 	<script src="js/typed.js"></script>
 	<script src="js/magnific-popup.js"></script>
 	<script src="js/imagesloaded.pkgd.js"></script>
 	<script src="js/isotope.pkgd.js"></script>
-	
+
 	<!-- Main Scripts -->
 	<script src="js/glitche-scripts.js"></script>
-	
+
 </body>
+
 </html>
