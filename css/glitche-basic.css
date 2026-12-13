@@ -28,7 +28,7 @@ body {
 	font-family: 'Roboto Mono';
 	font-size: 13px;
 	color: #363636;
-	background: #ffecec;
+	background: #fff8ec;
 	letter-spacing: 0;
 	font-weight: 400;
 }
@@ -327,6 +327,7 @@ button {
 	border: none;
 	border-bottom: 1px solid #dddddd;
 	-webkit-appearance: none;
+	appearance: none;
 	resize: none;
 	transition: all 0.3s ease 0s;
 	-moz-transition: all 0.3s ease 0s;

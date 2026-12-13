@@ -291,7 +291,8 @@ $(function () {
             removalDelay: 160,
             fixedContentPos: false,
             gallery: {
-                enabled: true
+                enabled: true,
+    			preload: [1, 2]
             }
         }).magnificPopup('open');
 
